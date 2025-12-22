@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Recetta - Master your kitchen and organize your recipes like never before. Save, organize, and discover recipes tailored to your personal taste."
+    />
+    <meta
+      name="keywords"
+      content="recipe manager, cooking app, meal planner, cookbook, food organizer, save recipes"
+    />
+    <title>Recetta - Master Your Kitchen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "DM Sans",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        line-height: 1.6;
+        color: #333;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header */
+      header {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: white;
+        padding: 80px 20px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"><path d="M30 0l5 15h15l-12 9 5 15-13-9-13 9 5-15-12-9h15z" fill="white" opacity="0.05"/></svg>');
+        opacity: 0.1;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      h1 {
+        font-family: "DM Serif Display", serif;
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        font-weight: 400;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      h2,
+      h3 {
+        font-family: "DM Serif Display", serif;
+      }
+
+      .tagline {
+        font-size: 1.5rem;
+        margin-bottom: 40px;
+        opacity: 0.95;
+      }
+
+      .cta-buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 30px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 35px;
+        background: white;
+        color: #ef4444;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: white;
+        border: 2px solid white;
+      }
+
+      .btn-secondary:hover {
+        background: white;
+        color: #ef4444;
+      }
+
+      .store-badge {
+        height: 54px;
+        justify-items: center;
+        transition: all 0.3s ease;
+      }
+
+      .store-badge:hover {
+        transform: translateY(-3px);
+        filter: brightness(1.05);
+      }
+
+      /* Features Section */
+      .features {
+        padding: 80px 20px;
+        background: #f9fafb;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 60px;
+        color: #1f2937;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+        margin-top: 40px;
+      }
+
+      .feature-card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+        transition: all 0.3s ease;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .feature-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        color: white;
+      }
+
+      .feature-icon svg {
+        width: 30px;
+        height: 30px;
+      }
+
+      .feature-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        color: #1f2937;
+      }
+
+      .feature-card p {
+        color: #6b7280;
+        line-height: 1.8;
+      }
+
+      /* How It Works */
+      .how-it-works {
+        padding: 80px 20px;
+        background: white;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .step {
+        text-align: center;
+        padding: 30px;
+      }
+
+      .step-number {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0 auto 20px;
+      }
+
+      .step h3 {
+        margin-bottom: 10px;
+        color: #1f2937;
+      }
+
+      .step p {
+        color: #6b7280;
+      }
+
+      /* Benefits Section */
+      .benefits {
+        padding: 80px 20px;
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: white;
+      }
+
+      .benefits .section-title {
+        color: white;
+      }
+
+      .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .benefit {
+        text-align: center;
+        padding: 20px;
+      }
+
+      .benefit-icon {
+        margin-bottom: 15px;
+      }
+
+      .benefit-icon svg {
+        width: 48px;
+        height: 48px;
+      }
+
+      .benefit h3 {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+      }
+
+      .benefit p {
+        opacity: 0.9;
+      }
+
+      /* Footer */
+      footer {
+        background: #1f2937;
+        color: white;
+        padding: 60px 20px 30px;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+
+      .footer-section h3 {
+        margin-bottom: 20px;
+        font-size: 1.2rem;
+      }
+
+      .footer-section p,
+      .footer-section a {
+        color: #9ca3af;
+        text-decoration: none;
+        display: block;
+        margin-bottom: 10px;
+      }
+
+      .footer-section a:hover {
+        color: #ef4444;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid #374151;
+        color: #9ca3af;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+      }
+
+      .social-link {
+        width: 40px;
+        height: 40px;
+        background: #374151;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .social-link:hover {
+        background: #ef4444;
+        transform: translateY(-2px);
+      }
+
+      .social-link svg {
+        width: 20px;
+        height: 20px;
+        color: white;
+      }
+
+      .logo-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .logo-container h1 {
+        margin: 0;
+      }
+
+      .logo-container img {
+        width: 80px;
+        height: 80px;
+        filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2));
+      }
+
+      .btn svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.5rem;
+        }
+
+        .tagline {
+          font-size: 1.2rem;
+        }
+
+        .cta-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .btn {
+          width: 100%;
+          max-width: 300px;
+          justify-content: center;
+        }
+
+        .feature-grid,
+        .steps,
+        .benefits-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header / Hero Section -->
+    <header>
+      <div class="hero-content">
+        <div class="logo-container">
+          <img src="logo.svg" alt="Recetta Logo" />
+          <h1>Recetta</h1>
+        </div>
+        <p class="tagline">
+          Master your kitchen and organize your recipes like never before
+        </p>
+        <p
+          style="
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+          "
+        >
+          Save, organize, and discover recipes tailored to your personal taste.
+          Your ultimate cooking companion for home chefs and food enthusiasts.
+        </p>
+        <div class="cta-buttons">
+          <a href="#" target="_blank">
+            <img
+              src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83&amp;releaseDate=1728864000"
+              alt="Download on the App Store"
+              class="store-badge"
+            />
+          </a>
+          <a href="#" target="_blank">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+              alt="Get it on Google Play"
+              class="store-badge"
+            />
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="features">
+      <div class="container">
+        <h2 class="section-title">Why Choose Recetta?</h2>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i data-lucide="sparkles"></i>
+            </div>
+            <h3>Save Recipes Your Way</h3>
+            <p>
+              Create recipes from scratch, import instantly from any website
+              with just a URL, or generate recipes from food photos. Never lose
+              a great recipe again.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i data-lucide="library"></i>
+            </div>
+            <h3>Smart Organization</h3>
+            <p>
+              Create custom collections for different occasions, cuisines, or
+              meal types. Tag recipes, mark favorites, and use powerful search
+              across all your recipes and ingredients.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i data-lucide="chef-hat"></i>
+            </div>
+            <h3>Cook with Confidence</h3>
+            <p>
+              Clear step-by-step instructions, flexible ingredient measurements
+              (metric and imperial), adjustable serving sizes, and beautiful
+              recipe cards with photos.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i data-lucide="globe"></i>
+            </div>
+            <h3>Import from Websites</h3>
+            <p>
+              Copy any recipe URL and Recetta automatically extracts
+              ingredients, instructions, timing, and more. Works with thousands
+              of recipe websites.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i data-lucide="share-2"></i>
+            </div>
+            <h3>Share & Export</h3>
+            <p>
+              Copy recipes to clipboard, share with friends and family, or
+              export your recipes to PDF for printing or archiving.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i data-lucide="palette"></i>
+            </div>
+            <h3>Beautiful Design</h3>
+            <p>
+              Clean, intuitive interface with dark mode support. Available in
+              English and French. Works offline - your recipes are always
+              accessible.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+      <div class="container">
+        <h2 class="section-title">How It Works</h2>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h3>Add Recipes</h3>
+            <p>
+              Import from websites, create from scratch, or generate from images
+            </p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">2</div>
+            <h3>Organize</h3>
+            <p>Create collections, add tags, and mark your favorites</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">3</div>
+            <h3>Cook</h3>
+            <p>
+              Follow step-by-step instructions with all ingredients at your
+              fingertips
+            </p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">4</div>
+            <h3>Share</h3>
+            <p>Export to PDF or share with friends and family</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits">
+      <div class="container">
+        <h2 class="section-title">Perfect For</h2>
+
+        <div class="benefits-grid">
+          <div class="benefit">
+            <div class="benefit-icon">
+              <i data-lucide="home"></i>
+            </div>
+            <h3>Home Cooks</h3>
+            <p>Keep all your go-to recipes organized and easily accessible</p>
+          </div>
+
+          <div class="benefit">
+            <div class="benefit-icon">
+              <i data-lucide="calendar"></i>
+            </div>
+            <h3>Meal Planners</h3>
+            <p>Plan your weekly meals and never wonder what's for dinner</p>
+          </div>
+
+          <div class="benefit">
+            <div class="benefit-icon">
+              <i data-lucide="users"></i>
+            </div>
+            <h3>Families</h3>
+            <p>Preserve and share family recipes across generations</p>
+          </div>
+
+          <div class="benefit">
+            <div class="benefit-icon">
+              <i data-lucide="star"></i>
+            </div>
+            <h3>Food Enthusiasts</h3>
+            <p>Build your personal digital cookbook and explore new cuisines</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Recetta</h3>
+            <p>
+              Your ultimate cooking companion for saving, organizing, and
+              discovering recipes.
+            </p>
+          </div>
+
+          <div class="footer-section">
+            <h3>Download</h3>
+            <a href="#">iOS App Store</a>
+            <a href="#">Google Play Store</a>
+          </div>
+
+          <div class="footer-section">
+            <h3>Legal</h3>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms-of-service.html">Terms of Service</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 Recetta. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
