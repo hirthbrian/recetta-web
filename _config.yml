@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll) build settings.
+# Dot-folders such as .impeccable/ are skipped by default; keep the product notes off the site too.
+exclude:
+  - PRODUCT.md
